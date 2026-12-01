@@ -1,0 +1,95 @@
+{
+  "info": {
+    "_postman_id": "c2b4e426-1d93-4f6a-99c4-1a0470d00001",
+    "name": "Atelier Keywords - Scenario 01",
+    "description": "Teste uniquement la recherche exacte des vehicules par marque (Scenario 1 de l'atelier). Le parcours cree un vehicule de test, verifie le GET, puis le supprime.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 - Creer le vehicule de test",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('runId', Date.now().toString().slice(-12));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Le vehicule de test est cree', function () { pm.expect(pm.response.code).to.be.within(200, 299); });",
+              "var created = pm.response.json();",
+              "pm.expect(created.idVehicule).to.exist;",
+              "pm.collectionVariables.set('testVehicleId', created.idVehicule);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"immatriculation\": \"KW-{{runId}}\",\n  \"marque\": \"{{testMarque}}\",\n  \"modele\": \"Test Keyword\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 100.00,\n  \"statut\": \"DISPONIBLE\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/vehicule"
+      }
+    },
+    {
+      "name": "02 - Rechercher par marque exacte",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('La recherche retourne HTTP 200', function () { pm.response.to.have.status(200); });",
+              "var vehicles = pm.response.json();",
+              "var expectedBrand = pm.collectionVariables.get('testMarque');",
+              "pm.test('La liste contient le vehicule de test', function () { pm.expect(vehicles.some(function (v) { return String(v.idVehicule) === String(pm.collectionVariables.get('testVehicleId')); })).to.eql(true); });",
+              "pm.test('Tous les resultats ont exactement la marque demandee', function () { vehicles.forEach(function (v) { pm.expect(v.marque).to.eql(expectedBrand); }); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/vehicule/marque?marque={{testMarque}}"
+      }
+    },
+    {
+      "name": "03 - Supprimer le vehicule de test",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Le vehicule de test est supprime', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/vehicule/delete/{{testVehicleId}}"
+      }
+    }
+  ],
+  "variable": [
+    { "key": "testMarque", "value": "Toyota" },
+    { "key": "runId", "value": "" },
+    { "key": "testVehicleId", "value": "" }
+  ]
+}

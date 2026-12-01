@@ -1,0 +1,1066 @@
+{
+  "info": {
+    "_postman_id": "9bc9ac09-06ad-53f3-ab62-1248220eefc8",
+    "name": "Atelier Keywords - Scenarios 01-18",
+    "description": "Teste les 18 scenarios de l'atelier Keywords (methodes derivees Spring Data JPA). Le parcours cree des donnees de test uniques, verifie chaque endpoint, puis supprime les donnees.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "00 - Setup",
+      "item": [
+        {
+          "name": "00 - Setup agence Centre",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set('runId', Date.now().toString().slice(-9));"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cree', function () { pm.expect(pm.response.code).to.be.within(200, 299); }); pm.collectionVariables.set('agence1', pm.response.json().idAgence);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/agence",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Kw{{runId}} Centre\",\n  \"ville\": \"KwVille{{runId}}\",\n  \"adresse\": \"Test\",\n  \"telephone\": \"00000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "00 - Setup agence Nord",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cree', function () { pm.expect(pm.response.code).to.be.within(200, 299); }); pm.collectionVariables.set('agence2', pm.response.json().idAgence);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/agence",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nom\": \"Kw{{runId}} Nord\",\n  \"ville\": \"KwAutre{{runId}}\",\n  \"adresse\": \"Test\",\n  \"telephone\": \"00000000\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "00 - Setup vehicule KwCorolla{{runId}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cree', function () { pm.expect(pm.response.code).to.be.within(200, 299); }); pm.collectionVariables.set('v1', pm.response.json().idVehicule);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/vehicule",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"KW1-{{runId}}\",\n  \"marque\": \"KwToyota{{runId}}\",\n  \"modele\": \"KwCorolla{{runId}}\",\n  \"categorie\": \"BERLINE\",\n  \"tarifJournalier\": 90,\n  \"statut\": \"DISPONIBLE\",\n  \"agence\": {\n    \"idAgence\": \"{{agence1}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "00 - Setup vehicule KwRav{{runId}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cree', function () { pm.expect(pm.response.code).to.be.within(200, 299); }); pm.collectionVariables.set('v2', pm.response.json().idVehicule);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/vehicule",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"KW2-{{runId}}\",\n  \"marque\": \"KwToyota{{runId}}\",\n  \"modele\": \"KwRav{{runId}}\",\n  \"categorie\": \"SUV\",\n  \"tarifJournalier\": 140,\n  \"statut\": \"LOUE\",\n  \"agence\": {\n    \"idAgence\": \"{{agence1}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "00 - Setup vehicule KwPicanto{{runId}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cree', function () { pm.expect(pm.response.code).to.be.within(200, 299); }); pm.collectionVariables.set('v3', pm.response.json().idVehicule);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/vehicule",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"KW3-{{runId}}\",\n  \"marque\": \"KwKia{{runId}}\",\n  \"modele\": \"KwPicanto{{runId}}\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 45,\n  \"statut\": \"DISPONIBLE\",\n  \"agence\": {\n    \"idAgence\": \"{{agence2}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "00 - Setup vehicule KwTucson{{runId}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cree', function () { pm.expect(pm.response.code).to.be.within(200, 299); }); pm.collectionVariables.set('v4', pm.response.json().idVehicule);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/vehicule",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"KW4-{{runId}}\",\n  \"marque\": \"KwHyundai{{runId}}\",\n  \"modele\": \"KwTucson{{runId}}\",\n  \"categorie\": \"SUV\",\n  \"tarifJournalier\": 80,\n  \"statut\": \"DISPONIBLE\",\n  \"agence\": {\n    \"idAgence\": \"{{agence2}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "00 - Setup vehicule KwKangoo{{runId}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cree', function () { pm.expect(pm.response.code).to.be.within(200, 299); }); pm.collectionVariables.set('v5', pm.response.json().idVehicule);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/vehicule",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"immatriculation\": \"KW5-{{runId}}\",\n  \"marque\": \"KwRenault{{runId}}\",\n  \"modele\": \"KwKangoo{{runId}}\",\n  \"categorie\": \"UTILITAIRE\",\n  \"tarifJournalier\": 60,\n  \"statut\": \"MAINTENANCE\",\n  \"agence\": {\n    \"idAgence\": \"{{agence1}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "00 - Setup reservation passee",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cree', function () { pm.expect(pm.response.code).to.be.within(200, 299); }); pm.collectionVariables.set('res1', pm.response.json().idReservation);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/reservation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2001-03-01\",\n  \"dateFin\": \"2001-03-05\",\n  \"statut\": \"CONFIRMEE\",\n  \"vehicule\": {\n    \"idVehicule\": \"{{v1}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "00 - Setup reservation future",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cree', function () { pm.expect(pm.response.code).to.be.within(200, 299); }); pm.collectionVariables.set('res2', pm.response.json().idReservation);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/reservation",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2099-07-10\",\n  \"dateFin\": \"2099-07-20\",\n  \"statut\": \"EN_ATTENTE\",\n  \"vehicule\": {\n    \"idVehicule\": \"{{v3}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "00 - Setup maintenance dans la periode",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cree', function () { pm.expect(pm.response.code).to.be.within(200, 299); }); pm.collectionVariables.set('m1', pm.response.json().idMaintenance);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/maintenance",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2001-02-01\",\n  \"dateFin\": \"2001-02-10\",\n  \"description\": \"Kw vidange\",\n  \"vehicule\": {\n    \"idVehicule\": \"{{v5}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "00 - Setup maintenance hors periode",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cree', function () { pm.expect(pm.response.code).to.be.within(200, 299); }); pm.collectionVariables.set('m2', pm.response.json().idMaintenance);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/maintenance",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"dateDebut\": \"2001-08-01\",\n  \"dateFin\": \"2001-08-15\",\n  \"description\": \"Kw freins\",\n  \"vehicule\": {\n    \"idVehicule\": \"{{v2}}\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Scenarios 01-18",
+      "item": [
+        {
+          "name": "01 - Vehicules par marque exacte",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var r = pm.response.json(); pm.test('Reponse = liste', function () { pm.expect(r).to.be.an('array'); });",
+                  "pm.test('Contient les donnees de test attendues', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v1'), pm.collectionVariables.get('v2')].forEach(function (id) { pm.expect(ids).to.include(String(id)); }); });",
+                  "pm.test('Marque exacte', function () { r.forEach(function (x) { pm.expect(x.marque === 'KwToyota' + pm.collectionVariables.get('runId') + '').to.eql(true); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/vehicule/marque?marque=KwToyota{{runId}}"
+          }
+        },
+        {
+          "name": "02 - Vehicules par categorie (SUV)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var r = pm.response.json(); pm.test('Reponse = liste', function () { pm.expect(r).to.be.an('array'); });",
+                  "pm.test('Contient les donnees de test attendues', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v2'), pm.collectionVariables.get('v4')].forEach(function (id) { pm.expect(ids).to.include(String(id)); }); });",
+                  "pm.test('Exclut les donnees de test hors critere', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v1'), pm.collectionVariables.get('v3'), pm.collectionVariables.get('v5')].forEach(function (id) { pm.expect(ids).to.not.include(String(id)); }); });",
+                  "pm.test('Categorie SUV', function () { r.forEach(function (x) { pm.expect(x.categorie === 'SUV').to.eql(true); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/vehicule/categorie?categorie=SUV"
+          }
+        },
+        {
+          "name": "03 - Vehicules DISPONIBLES",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var r = pm.response.json(); pm.test('Reponse = liste', function () { pm.expect(r).to.be.an('array'); });",
+                  "pm.test('Contient les donnees de test attendues', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v1'), pm.collectionVariables.get('v3'), pm.collectionVariables.get('v4')].forEach(function (id) { pm.expect(ids).to.include(String(id)); }); });",
+                  "pm.test('Exclut les donnees de test hors critere', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v2'), pm.collectionVariables.get('v5')].forEach(function (id) { pm.expect(ids).to.not.include(String(id)); }); });",
+                  "pm.test('Statut DISPONIBLE', function () { r.forEach(function (x) { pm.expect(x.statut === 'DISPONIBLE').to.eql(true); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/vehicule/disponibles"
+          }
+        },
+        {
+          "name": "04 - Agences par ville",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var r = pm.response.json(); pm.test('Reponse = liste', function () { pm.expect(r).to.be.an('array'); });",
+                  "pm.test('Contient les donnees de test attendues', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('agence1')].forEach(function (id) { pm.expect(ids).to.include(String(id)); }); });",
+                  "pm.test('Exclut les donnees de test hors critere', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('agence2')].forEach(function (id) { pm.expect(ids).to.not.include(String(id)); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/agence/ville?ville=KwVille{{runId}}"
+          }
+        },
+        {
+          "name": "05 - Marque contenant une chaine",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var r = pm.response.json(); pm.test('Reponse = liste', function () { pm.expect(r).to.be.an('array'); });",
+                  "pm.test('Contient les donnees de test attendues', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v1'), pm.collectionVariables.get('v2')].forEach(function (id) { pm.expect(ids).to.include(String(id)); }); });",
+                  "pm.test('Exclut les donnees de test hors critere', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v3'), pm.collectionVariables.get('v4'), pm.collectionVariables.get('v5')].forEach(function (id) { pm.expect(ids).to.not.include(String(id)); }); });",
+                  "pm.test('Marque contient la chaine', function () { r.forEach(function (x) { pm.expect(x.marque.indexOf('Toyota' + pm.collectionVariables.get('runId')) >= 0).to.eql(true); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/vehicule/marque-contient?chaine=Toyota{{runId}}"
+          }
+        },
+        {
+          "name": "06 - Modele commencant par une chaine",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var r = pm.response.json(); pm.test('Reponse = liste', function () { pm.expect(r).to.be.an('array'); });",
+                  "pm.test('Contient les donnees de test attendues', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v1')].forEach(function (id) { pm.expect(ids).to.include(String(id)); }); });",
+                  "pm.test('Exclut les donnees de test hors critere', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v2'), pm.collectionVariables.get('v3'), pm.collectionVariables.get('v4'), pm.collectionVariables.get('v5')].forEach(function (id) { pm.expect(ids).to.not.include(String(id)); }); });",
+                  "pm.test('Modele commence par KwCor', function () { r.forEach(function (x) { pm.expect(x.modele.indexOf('KwCor') === 0).to.eql(true); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/vehicule/modele-commence?prefixe=KwCor"
+          }
+        },
+        {
+          "name": "07 - Agences dont le nom se termine par",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var r = pm.response.json(); pm.test('Reponse = liste', function () { pm.expect(r).to.be.an('array'); });",
+                  "pm.test('Contient les donnees de test attendues', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('agence1')].forEach(function (id) { pm.expect(ids).to.include(String(id)); }); });",
+                  "pm.test('Exclut les donnees de test hors critere', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('agence2')].forEach(function (id) { pm.expect(ids).to.not.include(String(id)); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/agence/nom-termine?suffixe={{runId}} Centre"
+          }
+        },
+        {
+          "name": "08 - Tarif > 100 DT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var r = pm.response.json(); pm.test('Reponse = liste', function () { pm.expect(r).to.be.an('array'); });",
+                  "pm.test('Contient les donnees de test attendues', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v2')].forEach(function (id) { pm.expect(ids).to.include(String(id)); }); });",
+                  "pm.test('Exclut les donnees de test hors critere', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v1'), pm.collectionVariables.get('v3'), pm.collectionVariables.get('v4'), pm.collectionVariables.get('v5')].forEach(function (id) { pm.expect(ids).to.not.include(String(id)); }); });",
+                  "pm.test('Tarif > 100', function () { r.forEach(function (x) { pm.expect(Number(x.tarifJournalier) > 100).to.eql(true); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/vehicule/tarif-superieur?tarif=100"
+          }
+        },
+        {
+          "name": "09 - Tarif < 50 DT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var r = pm.response.json(); pm.test('Reponse = liste', function () { pm.expect(r).to.be.an('array'); });",
+                  "pm.test('Contient les donnees de test attendues', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v3')].forEach(function (id) { pm.expect(ids).to.include(String(id)); }); });",
+                  "pm.test('Exclut les donnees de test hors critere', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v1'), pm.collectionVariables.get('v2'), pm.collectionVariables.get('v4'), pm.collectionVariables.get('v5')].forEach(function (id) { pm.expect(ids).to.not.include(String(id)); }); });",
+                  "pm.test('Tarif < 50', function () { r.forEach(function (x) { pm.expect(Number(x.tarifJournalier) < 50).to.eql(true); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/vehicule/tarif-inferieur?tarif=50"
+          }
+        },
+        {
+          "name": "10 - Tarif >= 80 DT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var r = pm.response.json(); pm.test('Reponse = liste', function () { pm.expect(r).to.be.an('array'); });",
+                  "pm.test('Contient les donnees de test attendues', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v1'), pm.collectionVariables.get('v2'), pm.collectionVariables.get('v4')].forEach(function (id) { pm.expect(ids).to.include(String(id)); }); });",
+                  "pm.test('Exclut les donnees de test hors critere', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v3'), pm.collectionVariables.get('v5')].forEach(function (id) { pm.expect(ids).to.not.include(String(id)); }); });",
+                  "pm.test('Tarif >= 80', function () { r.forEach(function (x) { pm.expect(Number(x.tarifJournalier) >= 80).to.eql(true); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/vehicule/tarif-superieur-egal?tarif=80"
+          }
+        },
+        {
+          "name": "11 - Marque donnee ET DISPONIBLE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var r = pm.response.json(); pm.test('Reponse = liste', function () { pm.expect(r).to.be.an('array'); });",
+                  "pm.test('Contient les donnees de test attendues', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v1')].forEach(function (id) { pm.expect(ids).to.include(String(id)); }); });",
+                  "pm.test('Exclut les donnees de test hors critere', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v2')].forEach(function (id) { pm.expect(ids).to.not.include(String(id)); }); });",
+                  "pm.test('Statut DISPONIBLE', function () { r.forEach(function (x) { pm.expect(x.statut === 'DISPONIBLE').to.eql(true); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/vehicule/disponibles/marque?marque=KwToyota{{runId}}"
+          }
+        },
+        {
+          "name": "12 - Categorie SUV OU BERLINE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var r = pm.response.json(); pm.test('Reponse = liste', function () { pm.expect(r).to.be.an('array'); });",
+                  "pm.test('Contient les donnees de test attendues', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v1'), pm.collectionVariables.get('v2'), pm.collectionVariables.get('v4')].forEach(function (id) { pm.expect(ids).to.include(String(id)); }); });",
+                  "pm.test('Exclut les donnees de test hors critere', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v3'), pm.collectionVariables.get('v5')].forEach(function (id) { pm.expect(ids).to.not.include(String(id)); }); });",
+                  "pm.test('SUV ou BERLINE', function () { r.forEach(function (x) { pm.expect(x.categorie === 'SUV' || x.categorie === 'BERLINE').to.eql(true); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/vehicule/suv-ou-berline"
+          }
+        },
+        {
+          "name": "13 - Marque donnee ET tarif < 100 DT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var r = pm.response.json(); pm.test('Reponse = liste', function () { pm.expect(r).to.be.an('array'); });",
+                  "pm.test('Contient les donnees de test attendues', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v1')].forEach(function (id) { pm.expect(ids).to.include(String(id)); }); });",
+                  "pm.test('Exclut les donnees de test hors critere', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v2')].forEach(function (id) { pm.expect(ids).to.not.include(String(id)); }); });",
+                  "pm.test('Tarif < 100', function () { r.forEach(function (x) { pm.expect(Number(x.tarifJournalier) < 100).to.eql(true); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/vehicule/marque-tarif-inferieur?marque=KwToyota{{runId}}&tarif=100"
+          }
+        },
+        {
+          "name": "14 - Reservations debut apres une date",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var r = pm.response.json(); pm.test('Reponse = liste', function () { pm.expect(r).to.be.an('array'); });",
+                  "pm.test('Contient les donnees de test attendues', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('res2')].forEach(function (id) { pm.expect(ids).to.include(String(id)); }); });",
+                  "pm.test('Exclut les donnees de test hors critere', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('res1')].forEach(function (id) { pm.expect(ids).to.not.include(String(id)); }); });",
+                  "pm.test('Debut apres 2098-12-31', function () { r.forEach(function (x) { pm.expect(x.dateDebut > '2098-12-31').to.eql(true); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/reservation/debut-apres?date=2098-12-31"
+          }
+        },
+        {
+          "name": "15 - Reservations fin avant une date",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var r = pm.response.json(); pm.test('Reponse = liste', function () { pm.expect(r).to.be.an('array'); });",
+                  "pm.test('Contient les donnees de test attendues', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('res1')].forEach(function (id) { pm.expect(ids).to.include(String(id)); }); });",
+                  "pm.test('Exclut les donnees de test hors critere', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('res2')].forEach(function (id) { pm.expect(ids).to.not.include(String(id)); }); });",
+                  "pm.test('Fin avant 2002-01-01', function () { r.forEach(function (x) { pm.expect(x.dateFin < '2002-01-01').to.eql(true); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/reservation/fin-avant?date=2002-01-01"
+          }
+        },
+        {
+          "name": "16 - Maintenances fin entre deux dates",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var r = pm.response.json(); pm.test('Reponse = liste', function () { pm.expect(r).to.be.an('array'); });",
+                  "pm.test('Contient les donnees de test attendues', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('m1')].forEach(function (id) { pm.expect(ids).to.include(String(id)); }); });",
+                  "pm.test('Exclut les donnees de test hors critere', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('m2')].forEach(function (id) { pm.expect(ids).to.not.include(String(id)); }); });",
+                  "pm.test('Fin dans la periode', function () { r.forEach(function (x) { pm.expect(x.dateFin >= '2001-01-01' && x.dateFin <= '2001-06-30').to.eql(true); }); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/maintenance/fin-entre?dateMin=2001-01-01&dateMax=2001-06-30"
+          }
+        },
+        {
+          "name": "17 - Disponibles tries par tarif croissant",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var r = pm.response.json(); pm.test('Reponse = liste', function () { pm.expect(r).to.be.an('array'); });",
+                  "pm.test('Contient les donnees de test attendues', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v1'), pm.collectionVariables.get('v3'), pm.collectionVariables.get('v4')].forEach(function (id) { pm.expect(ids).to.include(String(id)); }); });",
+                  "pm.test('Statut DISPONIBLE', function () { r.forEach(function (x) { pm.expect(x.statut === 'DISPONIBLE').to.eql(true); }); });",
+                  "pm.test('Tri croissant', function () { for (var i = 1; i < r.length; i++) { pm.expect(Number(r[i].tarifJournalier)).to.be.at.least(Number(r[i-1].tarifJournalier)); } });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/vehicule/disponibles/tarif-croissant"
+          }
+        },
+        {
+          "name": "18 - Vehicules tries par tarif decroissant",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200', function () { pm.response.to.have.status(200); });",
+                  "var r = pm.response.json(); pm.test('Reponse = liste', function () { pm.expect(r).to.be.an('array'); });",
+                  "pm.test('Contient les donnees de test attendues', function () { var ids = r.map(function (x) { return String(x.idVehicule || x.idAgence || x.idReservation || x.idMaintenance); }); [pm.collectionVariables.get('v1'), pm.collectionVariables.get('v2'), pm.collectionVariables.get('v3'), pm.collectionVariables.get('v4'), pm.collectionVariables.get('v5')].forEach(function (id) { pm.expect(ids).to.include(String(id)); }); });",
+                  "pm.test('Tri decroissant', function () { for (var i = 1; i < r.length; i++) { pm.expect(Number(r[i].tarifJournalier)).to.be.at.most(Number(r[i-1].tarifJournalier)); } });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/vehicule/tarif-decroissant"
+          }
+        }
+      ]
+    },
+    {
+      "name": "99 - Cleanup",
+      "item": [
+        {
+          "name": "99 - Cleanup reservation {{res1}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Supprime', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/reservation/delete/{{res1}}"
+          }
+        },
+        {
+          "name": "99 - Cleanup reservation {{res2}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Supprime', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/reservation/delete/{{res2}}"
+          }
+        },
+        {
+          "name": "99 - Cleanup maintenance {{m1}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Supprime', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/maintenance/delete/{{m1}}"
+          }
+        },
+        {
+          "name": "99 - Cleanup maintenance {{m2}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Supprime', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/maintenance/delete/{{m2}}"
+          }
+        },
+        {
+          "name": "99 - Cleanup vehicule {{v1}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Supprime', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/vehicule/delete/{{v1}}"
+          }
+        },
+        {
+          "name": "99 - Cleanup vehicule {{v2}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Supprime', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/vehicule/delete/{{v2}}"
+          }
+        },
+        {
+          "name": "99 - Cleanup vehicule {{v3}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Supprime', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/vehicule/delete/{{v3}}"
+          }
+        },
+        {
+          "name": "99 - Cleanup vehicule {{v4}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Supprime', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/vehicule/delete/{{v4}}"
+          }
+        },
+        {
+          "name": "99 - Cleanup vehicule {{v5}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Supprime', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/vehicule/delete/{{v5}}"
+          }
+        },
+        {
+          "name": "99 - Cleanup agence {{agence1}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Supprime', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/agence/delete/{{agence1}}"
+          }
+        },
+        {
+          "name": "99 - Cleanup agence {{agence2}}",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Supprime', function () { pm.expect(pm.response.code).to.be.within(200, 299); });"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{baseUrl}}/agence/delete/{{agence2}}"
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "runId",
+      "value": ""
+    },
+    {
+      "key": "agence1",
+      "value": ""
+    },
+    {
+      "key": "agence2",
+      "value": ""
+    },
+    {
+      "key": "v1",
+      "value": ""
+    },
+    {
+      "key": "v2",
+      "value": ""
+    },
+    {
+      "key": "v3",
+      "value": ""
+    },
+    {
+      "key": "v4",
+      "value": ""
+    },
+    {
+      "key": "v5",
+      "value": ""
+    },
+    {
+      "key": "res1",
+      "value": ""
+    },
+    {
+      "key": "res2",
+      "value": ""
+    },
+    {
+      "key": "m1",
+      "value": ""
+    },
+    {
+      "key": "m2",
+      "value": ""
+    }
+  ]
+}

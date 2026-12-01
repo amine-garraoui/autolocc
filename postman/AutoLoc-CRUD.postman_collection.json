@@ -1,0 +1,1150 @@
+{
+  "info": {
+    "_postman_id": "c29fd6db-b63c-4a1c-9708-202610230001",
+    "name": "AutoLoc - Tests CRUD des 9 entites",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Parcours sequentiel POST, GET liste, GET par ID, PUT, DELETE. Demarre l'API avec MySQL/MariaDB XAMPP via run-xampp.ps1, puis selectionne l'environnement AutoLoc - XAMPP local avant d'executer la collection dans Postman."
+  },
+  "item": [
+    {
+      "name": "Agence - POST",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/agence",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Agence Test Postman\",\n  \"ville\": \"Tunis\",\n  \"adresse\": \"10 rue des Tests\",\n  \"telephone\": \"20000001\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "var data=pm.response.json(); pm.expect(data.idAgence).to.exist; pm.collectionVariables.set(\"agenceId\",data.idAgence);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Client - POST",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/client",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Test\",\n  \"prenom\": \"Postman\",\n  \"email\": \"postman.autoloc@example.test\",\n  \"telephone\": \"20000003\",\n  \"numPermis\": \"TEST-0003\",\n  \"dateInscription\": \"2026-10-23\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "var data=pm.response.json(); pm.expect(data.idClient).to.exist; pm.collectionVariables.set(\"clientId\",data.idClient);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employe - POST",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/employe",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Employe Test\",\n  \"prenom\": \"Postman\",\n  \"role\": \"AGENT\",\n  \"agence\": {\n    \"idAgence\": \"{{agenceId}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "var data=pm.response.json(); pm.expect(data.idEmploye).to.exist; pm.collectionVariables.set(\"employeId\",data.idEmploye);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Equipement - POST",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/equipement",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"libelle\": \"GPS Test Postman\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "var data=pm.response.json(); pm.expect(data.idEquipement).to.exist; pm.collectionVariables.set(\"equipementId\",data.idEquipement);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vehicule - POST",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/vehicule",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"immatriculation\": \"TST-001\",\n  \"marque\": \"Toyota\",\n  \"modele\": \"Yaris\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 120.5,\n  \"statut\": \"DISPONIBLE\",\n  \"agence\": {\n    \"idAgence\": \"{{agenceId}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "var data=pm.response.json(); pm.expect(data.idVehicule).to.exist; pm.collectionVariables.set(\"vehiculeId\",data.idVehicule);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Maintenance - POST",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/maintenance",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dateDebut\": \"2026-10-23\",\n  \"dateFin\": \"2026-10-24\",\n  \"description\": \"Maintenance test Postman\",\n  \"vehicule\": {\n    \"idVehicule\": \"{{vehiculeId}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "var data=pm.response.json(); pm.expect(data.idMaintenance).to.exist; pm.collectionVariables.set(\"maintenanceId\",data.idMaintenance);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reservation - POST",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/reservation",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dateDebut\": \"2026-10-25\",\n  \"dateFin\": \"2026-10-27\",\n  \"statut\": \"EN_ATTENTE\",\n  \"client\": {\n    \"idClient\": \"{{clientId}}\"\n  },\n  \"vehicule\": {\n    \"idVehicule\": \"{{vehiculeId}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "var data=pm.response.json(); pm.expect(data.idReservation).to.exist; pm.collectionVariables.set(\"reservationId\",data.idReservation);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contrat - POST",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/contrat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dateSignature\": \"2026-10-23\",\n  \"montantTotal\": 250,\n  \"valide\": true,\n  \"reservation\": {\n    \"idReservation\": \"{{reservationId}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "var data=pm.response.json(); pm.expect(data.idContrat).to.exist; pm.collectionVariables.set(\"contratId\",data.idContrat);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Paiement - POST",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/paiement",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"montant\": 125,\n  \"datePaiement\": \"2026-10-23\",\n  \"modePaiement\": \"CARTE\",\n  \"contrat\": {\n    \"idContrat\": \"{{contratId}}\"\n  }\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "var data=pm.response.json(); pm.expect(data.idPaiement).to.exist; pm.collectionVariables.set(\"paiementId\",data.idPaiement);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agence - GET liste",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/agence"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Client - GET liste",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/client"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employe - GET liste",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/employe"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Equipement - GET liste",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/equipement"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vehicule - GET liste",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/vehicule"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Maintenance - GET liste",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/maintenance"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reservation - GET liste",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/reservation"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contrat - GET liste",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/contrat"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Paiement - GET liste",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/paiement"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agence - GET par ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/agence/getById/{{agenceId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "pm.expect(pm.response.json().idAgence).to.eql(Number(pm.collectionVariables.get(\"agenceId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Client - GET par ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/client/getById/{{clientId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "pm.expect(pm.response.json().idClient).to.eql(Number(pm.collectionVariables.get(\"clientId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employe - GET par ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/employe/getById/{{employeId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "pm.expect(pm.response.json().idEmploye).to.eql(Number(pm.collectionVariables.get(\"employeId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Equipement - GET par ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/equipement/getById/{{equipementId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "pm.expect(pm.response.json().idEquipement).to.eql(Number(pm.collectionVariables.get(\"equipementId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vehicule - GET par ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/vehicule/getById/{{vehiculeId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "pm.expect(pm.response.json().idVehicule).to.eql(Number(pm.collectionVariables.get(\"vehiculeId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Maintenance - GET par ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/maintenance/getById/{{maintenanceId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "pm.expect(pm.response.json().idMaintenance).to.eql(Number(pm.collectionVariables.get(\"maintenanceId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reservation - GET par ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/reservation/getById/{{reservationId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "pm.expect(pm.response.json().idReservation).to.eql(Number(pm.collectionVariables.get(\"reservationId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contrat - GET par ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/contrat/getById/{{contratId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "pm.expect(pm.response.json().idContrat).to.eql(Number(pm.collectionVariables.get(\"contratId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Paiement - GET par ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/paiement/getById/{{paiementId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "pm.expect(pm.response.json().idPaiement).to.eql(Number(pm.collectionVariables.get(\"paiementId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agence - PUT",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/agence",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Agence Test Modifiee\",\n  \"ville\": \"Ariana\",\n  \"adresse\": \"12 rue des Tests\",\n  \"telephone\": \"20000002\",\n  \"idAgence\": \"{{agenceId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "pm.expect(pm.response.json().idAgence).to.eql(Number(pm.collectionVariables.get(\"agenceId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Client - PUT",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/client",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Test Modifie\",\n  \"prenom\": \"Postman\",\n  \"email\": \"postman.autoloc@example.test\",\n  \"telephone\": \"20000004\",\n  \"numPermis\": \"TEST-0003\",\n  \"dateInscription\": \"2026-10-23\",\n  \"idClient\": \"{{clientId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "pm.expect(pm.response.json().idClient).to.eql(Number(pm.collectionVariables.get(\"clientId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employe - PUT",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/employe",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nom\": \"Employe Modifie\",\n  \"prenom\": \"Postman\",\n  \"role\": \"MANAGER\",\n  \"agence\": {\n    \"idAgence\": \"{{agenceId}}\"\n  },\n  \"idEmploye\": \"{{employeId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "pm.expect(pm.response.json().idEmploye).to.eql(Number(pm.collectionVariables.get(\"employeId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Equipement - PUT",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/equipement",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"libelle\": \"GPS Test Modifie\",\n  \"idEquipement\": \"{{equipementId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "pm.expect(pm.response.json().idEquipement).to.eql(Number(pm.collectionVariables.get(\"equipementId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vehicule - PUT",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/vehicule",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"immatriculation\": \"TST-001\",\n  \"marque\": \"Toyota\",\n  \"modele\": \"Yaris Modifiee\",\n  \"categorie\": \"CITADINE\",\n  \"tarifJournalier\": 125,\n  \"statut\": \"DISPONIBLE\",\n  \"agence\": {\n    \"idAgence\": \"{{agenceId}}\"\n  },\n  \"idVehicule\": \"{{vehiculeId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "pm.expect(pm.response.json().idVehicule).to.eql(Number(pm.collectionVariables.get(\"vehiculeId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Maintenance - PUT",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/maintenance",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dateDebut\": \"2026-10-23\",\n  \"dateFin\": \"2026-10-25\",\n  \"description\": \"Maintenance test modifiee\",\n  \"vehicule\": {\n    \"idVehicule\": \"{{vehiculeId}}\"\n  },\n  \"idMaintenance\": \"{{maintenanceId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "pm.expect(pm.response.json().idMaintenance).to.eql(Number(pm.collectionVariables.get(\"maintenanceId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reservation - PUT",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/reservation",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dateDebut\": \"2026-10-25\",\n  \"dateFin\": \"2026-10-28\",\n  \"statut\": \"CONFIRMEE\",\n  \"client\": {\n    \"idClient\": \"{{clientId}}\"\n  },\n  \"vehicule\": {\n    \"idVehicule\": \"{{vehiculeId}}\"\n  },\n  \"idReservation\": \"{{reservationId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "pm.expect(pm.response.json().idReservation).to.eql(Number(pm.collectionVariables.get(\"reservationId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contrat - PUT",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/contrat",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"dateSignature\": \"2026-10-23\",\n  \"montantTotal\": 275,\n  \"valide\": true,\n  \"reservation\": {\n    \"idReservation\": \"{{reservationId}}\"\n  },\n  \"idContrat\": \"{{contratId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "pm.expect(pm.response.json().idContrat).to.eql(Number(pm.collectionVariables.get(\"contratId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Paiement - PUT",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{baseUrl}}/paiement",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"montant\": 140,\n  \"datePaiement\": \"2026-10-23\",\n  \"modePaiement\": \"VIREMENT\",\n  \"contrat\": {\n    \"idContrat\": \"{{contratId}}\"\n  },\n  \"idPaiement\": \"{{paiementId}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});",
+              "pm.expect(pm.response.json().idPaiement).to.eql(Number(pm.collectionVariables.get(\"paiementId\")));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Paiement - DELETE",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/paiement/delete/{{paiementId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Contrat - DELETE",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/contrat/delete/{{contratId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reservation - DELETE",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/reservation/delete/{{reservationId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Maintenance - DELETE",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/maintenance/delete/{{maintenanceId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Vehicule - DELETE",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/vehicule/delete/{{vehiculeId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Equipement - DELETE",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/equipement/delete/{{equipementId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employe - DELETE",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/employe/delete/{{employeId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Client - DELETE",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/client/delete/{{clientId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Agence - DELETE",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": "{{baseUrl}}/agence/delete/{{agenceId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 2xx\", function(){pm.expect(pm.response.code).to.be.within(200,299);});"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ]
+}
